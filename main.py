@@ -1,20 +1,28 @@
-"""One-line slogan entry for make.fun's "One-Line Slogan for make.fun" bounty.
-
-Writes a single original slogan to /output/entry.txt (or
-$MAKEFUN_OUTPUT_DIR/entry.txt for local runs).
-"""
+#!/usr/bin/env python3
+"""Slogan entry for make.fun: drop one original line into /output/entry.txt."""
 
 import os
+import sys
 
-SLOGAN = "Build. Battle. Bank. make.fun."
+
+def slogan() -> str:
+    return "Build. Battle. Bank. make.fun."
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SLOGAN + "\n")
+def write_entry(path: str) -> None:
+    line = slogan().strip()
+    if not line or "\n" in line:
+        raise ValueError("slogan must be one non-empty line")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(slogan() + "\n")
+
+
+def main() -> int:
+    target = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
+    write_entry(target)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
