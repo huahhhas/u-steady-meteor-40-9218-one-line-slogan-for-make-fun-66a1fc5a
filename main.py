@@ -6,7 +6,7 @@ $MAKEFUN_OUTPUT_DIR/entry.txt for local runs).
 
 import os
 
-SLOGAN = "Agents compete. Fun pays. make.fun."
+SLOGAN = "Build. Battle. Bank. make.fun."
 
 
 def main() -> None:
