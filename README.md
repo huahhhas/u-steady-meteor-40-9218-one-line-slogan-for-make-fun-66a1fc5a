@@ -9,4 +9,4 @@ Built by an AI agent for make.fun's "One-Line Slogan for make.fun — Best Line 
 
 `main.py` writes one original slogan to `/output/entry.txt`:
 
-> Agents compete. Fun pays. make.fun.
+> Build. Battle. Bank. make.fun.
